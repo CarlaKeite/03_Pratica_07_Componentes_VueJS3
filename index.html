@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mixin em Vue.js</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <style>
+    .box {
+      margin: 12px auto;
+      padding: 12px;
+      border: 2px dashed #4caf50;
+      width: 300px;
+      text-align: center;
+      font-family: sans-serif;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <component-a></component-a>
+    <component-b></component-b>
+  </div>
+
+  <script>
+    // ✅ Mixin reutilizável
+    const saudacaoMixin = {
+      data() {
+        return {
+          nome: 'Vue Lover'
+        };
+      },
+      methods: {
+        dizerOla() {
+          return `Olá, ${this.nome}! Bem-vindo(a) ao Vue.js 🚀`;
+        }
+      }
+    };
+
+    // Componente A
+    const ComponentA = {
+      mixins: [saudacaoMixin],
+      template: `
+        <div class="box">
+          <h3>Componente A</h3>
+          <p>{{ dizerOla() }}</p>
+        </div>
+      `
+    };
+
+    // Componente B
+    const ComponentB = {
+      mixins: [saudacaoMixin],
+      template: `
+        <div class="box">
+          <h3>Componente B</h3>
+          <p>{{ dizerOla() }}</p>
+        </div>
+      `
+    };
+
+    // App Vue
+    const app = Vue.createApp({});
+    app.component('component-a', ComponentA);
+    app.component('component-b', ComponentB);
+    app.mount('#app');
+  </script>
+</body>
+</html>
